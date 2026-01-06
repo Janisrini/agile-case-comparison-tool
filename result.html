@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comparison Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Agile Case Study Comparison Result</h2>
+
+    <button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+
+    <div class="comparison-text">
+      {% for line in descriptions %}
+        <p>{{ line }}</p>
+      {% endfor %}
+    </div>
+
+    <h3>{{ conclusion }}</h3>
+
+    <form action="/download_pdf" method="post">
+      <input type="hidden" name="case1" value="{{ case1 }}">
+      <input type="hidden" name="case2" value="{{ case2 }}">
+      <button type="submit">Download as PDF</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>

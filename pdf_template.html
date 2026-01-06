@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; }
+    p { margin: 10px 0; }
+    .conclusion { margin-top: 20px; font-weight: bold; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Agile Case Study Comparison Report</h2>
+
+  {% for line in descriptions %}
+    <p>{{ line }}</p>
+  {% endfor %}
+
+  <div class="conclusion">
+    <p>{{ conclusion }}</p>
+  </div>
+</body>
+</html>
